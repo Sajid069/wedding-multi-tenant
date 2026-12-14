@@ -351,7 +351,7 @@ body:not(.opened) #music,body:not(.opened) footer{visibility:hidden}
     if (matchMedia('(min-width: 960px)').matches) {
       // Desktop: once the names are written, slide them left and bring in the details
       setTimeout(() => { document.body.classList.add('split'); setTimeout(observeRest, 500); }, t + 700);
-    } else setTimeout(observeRest, t + 300); // phones: the rest waits until the names are written
+    } else setTimeout(() => { document.body.classList.add('split'); observeRest(); }, t + 300); // phones: the rest waits for the names; 'split' readies the desktop layout if the window is widened later
   };
 
   // Cover doors
