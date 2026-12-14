@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>শুভ বিবাহ — মাহিমা ও ইনজামাম</title>
+<title>শুভ বিবাহ — ইনজামাম ও মাহিমা</title>
 <meta name="claude:search" content="An elegant Bengali wedding invitation website shaped like a folded ivory card with a soft embossed Mughal window arch, maroon corner ornaments, a calligraphic Bismillah, a শুভ বিবাহ emblem and a palki illustration. Breaking a maroon wax seal on cream twine opens the doors onto a gold monogram crest, a gold Bismillah and the couple's names writing themselves in script, then a large date, the venue with a map link, and a countdown, with a soft background nasheed. Also called an e-invite or digital wedding card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -272,6 +272,7 @@ footer .corner{width:130px;height:130px}
 <style>
 #music{position:fixed;right:max(16px,calc(50% - 224px));bottom:16px;z-index:46;display:none;align-items:center;gap:8px;min-height:46px;padding:8px 16px 8px 12px;border:1px solid var(--gold2);border-radius:999px;background:#fffdf8f2;color:var(--gold);font:600 14px "Noto Serif Bengali",serif;cursor:pointer;box-shadow:0 8px 20px #0003}
 #music.show{display:inline-flex}
+body:not(.opened) #music,body:not(.opened) footer{visibility:hidden}
 #music .bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
 #music .bars i{width:3px;background:var(--gold);border-radius:2px;animation:eq 1s infinite ease-in-out}
 #music .bars i:nth-child(2){animation-delay:.2s}#music .bars i:nth-child(3){animation-delay:.4s}
