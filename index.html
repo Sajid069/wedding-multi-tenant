@@ -141,7 +141,7 @@ img.cn4.tl{top:6px;left:6px}img.cn4.tr{top:6px;right:6px;transform:scaleX(-1)}im
 .crest b{position:relative;top:-4px;font:400 36px/1 "Great Vibes",cursive;color:var(--ink)}
 .crest b i{font-style:normal;color:var(--gold);font-size:.7em}
 .bism{position:relative;z-index:2;font:700 clamp(24px,6.6vw,32px)/1.6 Amiri,serif;direction:rtl;margin:14px auto 26px;max-width:58%}
-.bsub{font:500 15px "Cormorant Garamond",Georgia,serif;color:var(--soft)}
+.bsub{white-space:nowrap;font:italic 500 16px "Cormorant Garamond",Georgia,serif;color:var(--soft)}
 .req{font-size:15.5px;color:#4a382e;max-width:370px;margin:8px auto 0}
 .req b{color:var(--ink);font-weight:700}
 .nm{display:block;white-space:nowrap;font:400 clamp(38px,11vw,54px)/1.35 Runethia,"Great Vibes",cursive;color:var(--ink);text-shadow:0 2px 3px #7a5a3033;padding:0 8px;margin-top:18px}
@@ -364,7 +364,7 @@ body:not(.opened) #music,body:not(.opened) footer{visibility:hidden}
   bow.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); untie(); } });
 
   // Shrink the script names until they fit their line (narrow phones)
-  const fitNames = () => document.querySelectorAll('.nm, .cn').forEach(el => {
+  const fitNames = () => document.querySelectorAll('.nm, .cn, .bsub').forEach(el => {
     el.style.fontSize = '';
     let fs = parseFloat(getComputedStyle(el).fontSize);
     while (el.scrollWidth > el.clientWidth + 1 && fs > 14) { fs -= 1; el.style.fontSize = fs + 'px'; }
