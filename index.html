@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Runethia;src:url("runethia.otf") format("opentype");font-display:swap}
 :root{color-scheme:light;--paper:#fbf8f1;--ink:#2e211b;--soft:#7d6a5c;--gold:#b08a52;--gold2:#d6b77f;--line:#e8dcc6;--rose:#c2264b;--mar:#5a1020}
 *{box-sizing:border-box;min-width:0}
 html{background:#f1eadc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23b08a52' stroke-opacity='.16' stroke-width='1'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 32h8M56 32h8M32 0v8M32 56v8'/%3E%3C/g%3E%3C/svg%3E")}
@@ -89,7 +90,7 @@ img.cn4.tl{top:6px;left:6px}img.cn4.tr{top:6px;right:6px;transform:scaleX(-1)}im
 .med b i{font-style:normal;color:var(--gold);font-size:.7em}
 @keyframes breathe{50%{transform:translateX(-50%) scale(1.05)}}
 .sb{top:47%;font:400 13cqw/1.1 "Great Vibes",cursive;color:var(--rose)}
-.cn{top:46.5%;font:400 9cqw/1.2 "Great Vibes",cursive;color:var(--ink)}
+.cn{top:46.5%;white-space:nowrap;padding:0 15%;font:400 9cqw/1.25 Runethia,"Great Vibes",cursive;color:var(--ink)}
 .cn i{font-style:normal;color:var(--gold);font-size:.75em}
 .cn small{display:block;font:500 3.6cqw/1.6 "Cormorant Garamond",Georgia,serif;color:var(--soft);margin-top:1cqw}
 .cd8{top:56.5%;font:600 3.9cqw/1.4 "Cormorant Garamond",Georgia,serif;color:var(--gold);letter-spacing:.04em}
@@ -144,7 +145,7 @@ img.cn4.tl{top:6px;left:6px}img.cn4.tr{top:6px;right:6px;transform:scaleX(-1)}im
 .bsub{font:500 15px "Cormorant Garamond",Georgia,serif;color:var(--soft)}
 .req{font-size:15.5px;color:#4a382e;max-width:370px;margin:8px auto 0}
 .req b{color:var(--ink);font-weight:700}
-.nm{display:block;white-space:nowrap;font:400 clamp(38px,11vw,54px)/1.3 "Great Vibes",cursive;color:var(--ink);text-shadow:0 2px 3px #7a5a3033;padding:0 8px;margin-top:18px}
+.nm{display:block;white-space:nowrap;font:400 clamp(38px,11vw,54px)/1.35 Runethia,"Great Vibes",cursive;color:var(--ink);text-shadow:0 2px 3px #7a5a3033;padding:0 8px;margin-top:18px}
 .bn{display:block;font:500 16px "Cormorant Garamond",Georgia,serif;color:var(--soft)}
 .write{clip-path:inset(-20% -10% 120% -10%);transition:clip-path 1.6s cubic-bezier(.45,.05,.35,1)}
 .write.in{clip-path:inset(-20% -10% -20% -10%)}
@@ -362,6 +363,21 @@ body:not(.opened) #music,body:not(.opened) footer{visibility:hidden}
   bow.addEventListener('pointerup', release);
   bow.addEventListener('pointercancel', release);
   bow.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); untie(); } });
+
+  // Shrink the script names until they fit their line (narrow phones)
+  const fitNames = () => document.querySelectorAll('.nm, .cn').forEach(el => {
+    el.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 14) { fs -= 1; el.style.fontSize = fs + 'px'; }
+  }) || (() => {
+    // keep the two names the same size
+    const nm = [...document.querySelectorAll('.nm')];
+    const min = Math.min(...nm.map(e => parseFloat(getComputedStyle(e).fontSize)));
+    nm.forEach(e => e.style.fontSize = min + 'px');
+  })();
+  fitNames();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
+  addEventListener('resize', fitNames);
 
   // Countdown
   const bn = n => String(n).padStart(2, '0');
