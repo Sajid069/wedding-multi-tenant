@@ -367,7 +367,7 @@ body:not(.opened) #music,body:not(.opened) footer{visibility:hidden}
   const fitNames = () => document.querySelectorAll('.nm, .cn, .bsub').forEach(el => {
     el.style.fontSize = '';
     let fs = parseFloat(getComputedStyle(el).fontSize);
-    while (el.scrollWidth > el.clientWidth + 1 && fs > 14) { fs -= 1; el.style.fontSize = fs + 'px'; }
+    while (el.scrollWidth > el.clientWidth + 1 && fs > (el.classList.contains('bsub') ? 10 : 14)) { fs -= 1; el.style.fontSize = fs + 'px'; }
   }) || (() => {
     // keep the two names the same size
     const nm = [...document.querySelectorAll('.nm')];
