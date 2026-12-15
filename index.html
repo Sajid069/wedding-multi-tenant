@@ -153,7 +153,7 @@ img.cn4.tl{top:6px;left:6px}img.cn4.tr{top:6px;right:6px;transform:scaleX(-1)}im
 .amp::before,.amp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .amp::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .amp i{font:400 40px/1 "Great Vibes",cursive;color:var(--gold);font-style:normal}
-.par{font-size:14px;color:var(--soft);margin-top:2px}
+.par{white-space:nowrap;font:italic 600 16px/1.4 "Cormorant Garamond",Georgia,serif;color:var(--gold);margin-top:2px}
 </style>
 <main id="main">
   <img class="cn4 tl" src="corner.png" alt=""><img class="cn4 tr" src="corner.png" alt="">
@@ -161,8 +161,10 @@ img.cn4.tl{top:6px;left:6px}img.cn4.tr{top:6px;right:6px;transform:scaleX(-1)}im
   <p class="bsub r">In the name of Allah, the Most Gracious, the Most Merciful</p>
   <div class="rule r"></div>
   <span class="nm write">Md. Inzamam-Ul-Haque</span>
+  <p class="par r">Son of Mr. Md Enamul Hoque and Mrs. Parvin Sultana Hoque</p>
   <div class="amp r"><i>&amp;</i></div>
   <span class="nm write">Mahima Islam</span>
+  <p class="par r">Daughter of Mr. KM Aminul Islam and Mrs. Mahmuda Khanam</p>
   <img class="palki-d r" src="palki-art.png" alt="">
 </main>
 
@@ -392,10 +394,10 @@ body:not(.opened) #music,body:not(.opened) footer{visibility:hidden}
   bow.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); untie(); } });
 
   // Shrink the script names until they fit their line (narrow phones)
-  const fitNames = () => document.querySelectorAll('.nm, .cn, .bsub').forEach(el => {
+  const fitNames = () => document.querySelectorAll('.nm, .cn, .bsub, .par').forEach(el => {
     el.style.fontSize = '';
     let fs = parseFloat(getComputedStyle(el).fontSize);
-    while (el.scrollWidth > el.clientWidth + 1 && fs > (el.classList.contains('bsub') ? 10 : 14)) { fs -= 1; el.style.fontSize = fs + 'px'; }
+    while (el.scrollWidth > el.clientWidth + 1 && fs > (el.matches('.bsub, .par') ? 10 : 14)) { fs -= 1; el.style.fontSize = fs + 'px'; }
   }) || (() => {
     // keep the two names the same size
     const nm = [...document.querySelectorAll('.nm')];
